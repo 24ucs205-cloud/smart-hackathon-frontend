@@ -1,0 +1,612 @@
+/* ================================
+   JUDGE CONSOLE
+================================ */
+
+body {
+  margin: 0;
+  background: #050812;
+  color: #e8edf7;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.judge-console {
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      circle at 80% 10%,
+      rgba(80, 40, 150, 0.15),
+      transparent 30%
+    ),
+    #050812;
+}
+
+
+/* ================================
+   HEADER
+================================ */
+
+.judge-header {
+  height: 75px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 35px;
+  border-bottom: 1px solid #222d42;
+  background: #080d18;
+}
+
+.judge-header h1 {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.judge-header span {
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: #687690;
+}
+
+.judge-status {
+  color: #25d9a6;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+
+/* ================================
+   ALERT
+================================ */
+
+.judge-alert {
+  margin: 22px 35px;
+  display: flex;
+  gap: 15px;
+  padding: 18px 22px;
+  border: 1px solid #ff4057;
+  border-left: 4px solid #ff4057;
+  background: #180b10;
+  border-radius: 8px;
+  animation: alertPulse 1.2s infinite alternate;
+}
+
+.alert-symbol {
+  color: #ff4057;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.judge-alert strong {
+  color: #ff5065;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.judge-alert p {
+  margin: 5px 0;
+  font-size: 13px;
+  color: #b48b94;
+}
+
+.judge-alert small {
+  color: #69565c;
+  font-size: 12px;
+}
+
+@keyframes alertPulse {
+  from {
+    box-shadow: 0 0 0 rgba(255, 50, 80, 0);
+  }
+
+  to {
+    box-shadow: 0 0 25px rgba(255, 50, 80, 0.15);
+  }
+}
+
+
+/* ================================
+   GRID
+================================ */
+
+.judge-grid {
+  padding: 0 35px 35px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 20px;
+}
+
+
+/* ================================
+   CARD
+================================ */
+
+.judge-card {
+  border: 1px solid #263149;
+  background: #090f1c;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.card-title {
+  padding: 16px 18px;
+  border-bottom: 1px solid #202a3d;
+  color: #9ca9bf;
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.live {
+  color: #25d9a6;
+  font-size: 14px;
+}
+
+
+/* ================================
+   PARTICIPANT
+================================ */
+
+.participant-info {
+  padding: 15px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.participant-info strong {
+  font-size: 17px;
+  color: #ffffff;
+}
+
+.participant-info span {
+  color: #28d6ff;
+  font-size: 13px;
+}
+
+
+/* ================================
+   WATCH SCREEN
+================================ */
+
+.watch-screen {
+  margin: 0 15px 15px;
+  border: 1px solid #202a3d;
+  background: #050a12;
+  height: 390px;
+}
+
+.watch-bar {
+  height: 34px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #202a3d;
+  color: #64728b;
+  font-size: 13px;
+}
+
+.watch-bar span:last-child {
+  color: #25d9a6;
+  font-weight: 600;
+}
+
+.watch-screen pre {
+  margin: 0;
+  padding: 18px;
+  color: #d5dfef;
+  font-family: Consolas, monospace;
+  font-size: 16px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow: auto;
+  height: calc(100% - 34px);
+}
+
+
+/* ================================
+   SUBMISSION
+================================ */
+
+.submission-info {
+  padding: 14px 18px;
+}
+
+.submission-info p {
+  font-size: 14px;
+  color: #78869e;
+}
+
+.submitted {
+  color: #25d9a6;
+  font-weight: 600;
+}
+
+.submitted-code {
+  margin: 0 15px 15px;
+  background: #050a12;
+  border: 1px solid #202a3d;
+  height: 300px;
+  overflow: auto;
+}
+
+.submitted-code pre {
+  margin: 0;
+  padding: 17px;
+  font-family: Consolas, monospace;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #dce6f5;
+}
+
+
+/* ================================
+   SCORE CARD
+================================ */
+
+.score-card {
+  padding-bottom: 20px;
+}
+
+.score-card label {
+  display: block;
+  margin: 20px 20px 8px;
+  color: #75839b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.score-card input {
+  margin: 0 20px;
+  width: calc(100% - 40px);
+  padding: 13px;
+  border: 1px solid #2b3750;
+  background: #050a12;
+  color: white;
+  outline: none;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.score-card input:focus {
+  border-color: #5865f2;
+}
+
+
+/* ================================
+   SCORE BUTTON
+================================ */
+
+.score-button {
+  margin: 17px 20px 0;
+  width: calc(100% - 40px);
+  padding: 13px;
+  border: none;
+  border-radius: 6px;
+  background: linear-gradient(
+    135deg,
+    #5865f2,
+    #24c5ec
+  );
+  color: white;
+  font-weight: 700;
+  font-size: 25px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.score-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 18px rgba(36, 197, 236, 0.2);
+}
+
+
+/* ================================
+   EMPTY STATE
+================================ */
+
+.empty-state {
+  height: 350px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #536079;
+  font-size: 25px;
+  text-align: center;
+}
+
+
+/* ================================
+   SCROLLBAR
+================================ */
+
+.watch-screen pre::-webkit-scrollbar,
+.submitted-code::-webkit-scrollbar {
+  width: 7px;
+}
+
+.watch-screen pre::-webkit-scrollbar-track,
+.submitted-code::-webkit-scrollbar-track {
+  background: #050a12;
+}
+
+.watch-screen pre::-webkit-scrollbar-thumb,
+.submitted-code::-webkit-scrollbar-thumb {
+  background: #263149;
+  border-radius: 10px;
+}
+
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 1100px) {
+
+  .judge-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .watch-screen {
+    height: 360px;
+  }
+}
+
+
+@media (max-width: 700px) {
+
+  .judge-header {
+    height: auto;
+    min-height: 75px;
+    padding: 15px 20px;
+  }
+
+  .judge-header h1 {
+    font-size: 21px;
+  }
+
+  .judge-header span {
+    font-size: 11px;
+  }
+
+  .judge-status {
+    font-size: 12px;
+  }
+
+  .judge-alert {
+    margin: 18px 20px;
+    padding: 15px;
+  }
+
+  .judge-alert strong {
+    font-size: 14px;
+  }
+
+  .judge-alert p {
+    font-size: 12px;
+  }
+
+  .judge-grid {
+    padding: 0 20px 25px;
+    gap: 15px;
+  }
+
+  .card-title {
+    font-size: 13px;
+  }
+
+  .participant-info strong {
+    font-size: 15px;
+  }
+
+  .watch-screen pre {
+    font-size: 14px;
+  }
+
+  .submitted-code pre {
+    font-size: 14px;
+  }
+
+  .score-button {
+    font-size: 21px;
+  }
+
+  .empty-state {
+    font-size: 20px;
+  }
+}
+/* =========================
+   HEADER RIGHT
+========================= */
+
+.judge-header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.logout-button {
+  border: 1px solid #5865f2;
+  background: transparent;
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.logout-button:hover {
+  background: #5865f2;
+}
+
+
+/* =========================
+   AI EVALUATION
+========================= */
+
+.ai-evaluation-card {
+  min-height: 300px;
+}
+
+.ai-completed {
+  color: #38d996;
+  font-size: 11px;
+}
+
+.ai-evaluation-content {
+  padding-top: 20px;
+}
+
+.ai-description {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.ai-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: rgba(88, 101, 242, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+}
+
+.ai-description h3 {
+  margin: 0 0 7px;
+  font-size: 16px;
+  color: #ffffff;
+}
+
+.ai-description p {
+  margin: 0;
+  color: #7d8aaa;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+
+/* =========================
+   AI BUTTON
+========================= */
+
+.ai-evaluate-button {
+  width: 100%;
+  border: none;
+  border-radius: 6px;
+  padding: 13px;
+  background: linear-gradient(
+    90deg,
+    #5865f2,
+    #25bde6
+  );
+  color: white;
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.ai-evaluate-button:hover {
+  opacity: 0.9;
+}
+
+.ai-evaluate-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+/* =========================
+   AI RESULT
+========================= */
+
+.ai-result-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.ai-result-box {
+  border: 1px solid #24365c;
+  background: #070d1d;
+  border-radius: 7px;
+  padding: 15px;
+}
+
+.ai-result-box span,
+.ai-status-box span {
+  display: block;
+  color: #7180a3;
+  font-size: 10px;
+  margin-bottom: 8px;
+}
+
+.ai-result-box strong {
+  color: #ffffff;
+  font-size: 28px;
+}
+
+.ai-result-box small {
+  font-size: 12px;
+  color: #7180a3;
+}
+
+
+/* =========================
+   AI STATUS
+========================= */
+
+.ai-status-box {
+  border: 1px solid #24365c;
+  background: #070d1d;
+  border-radius: 7px;
+  padding: 14px;
+  margin-bottom: 15px;
+}
+
+.ai-status-box strong {
+  color: #38d996;
+  font-size: 12px;
+}
+
+
+/* =========================
+   AI CODE REVIEW
+========================= */
+
+.ai-corrected-code {
+  border: 1px solid #24365c;
+  background: #030811;
+  border-radius: 7px;
+  margin-bottom: 15px;
+  overflow: hidden;
+}
+
+.corrected-title {
+  padding: 9px 12px;
+  border-bottom: 1px solid #24365c;
+  color: #7d8aaa;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.ai-corrected-code pre {
+  margin: 0;
+  padding: 15px;
+  min-height: 100px;
+  max-height: 220px;
+  overflow: auto;
+  color: #dce5ff;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}

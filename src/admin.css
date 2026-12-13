@@ -1,0 +1,858 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #050812;
+  color: #e8edf7;
+}
+
+
+/* =====================================================
+   ADMIN PAGE
+   ===================================================== */
+
+.admin-page {
+  min-height: 100vh;
+
+  background:
+    radial-gradient(
+      circle at 80% 10%,
+      rgba(118, 37, 189, 0.16),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 15% 80%,
+      rgba(37, 198, 238, 0.08),
+      transparent 28%
+    ),
+    #050812;
+}
+
+
+/* =====================================================
+   HEADER
+   ===================================================== */
+
+.admin-header {
+  height: 75px;
+  padding: 0 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-bottom: 1px solid #20293a;
+  background: #080d18;
+}
+
+.admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hackathon-logo {
+  width: 44px;
+  height: 44px;
+
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.admin-brand h2 {
+  margin: 0;
+
+  font-size: 19px;
+  font-weight: 700;
+
+  color: #ffffff;
+}
+
+.admin-brand span {
+  display: block;
+
+  margin-top: 3px;
+
+  font-size: 14px;
+
+  color: #7d8aa1;
+
+  letter-spacing: 0.5px;
+}
+
+.admin-logout {
+  padding: 11px 22px;
+
+  background: transparent;
+
+  border: 1px solid #5865f2;
+
+  color: #8c96ff;
+
+  border-radius: 7px;
+
+  cursor: pointer;
+
+  font-size: 17px;
+  font-weight: 700;
+
+  transition: 0.2s ease;
+}
+
+.admin-logout:hover {
+  background: #5865f2;
+
+  color: #ffffff;
+
+  box-shadow:
+    0 5px 20px rgba(88, 101, 242, 0.25);
+}
+
+
+/* =====================================================
+   CONTENT
+   ===================================================== */
+
+.admin-content {
+  width: 90%;
+  max-width: 1250px;
+
+  margin: auto;
+
+  padding: 50px 0;
+}
+
+.section-label {
+  color: #27d4ff;
+
+  font-size: 15px;
+
+  letter-spacing: 2px;
+
+  font-weight: 700;
+}
+
+.admin-title {
+  margin-bottom: 30px;
+}
+
+.admin-title h1 {
+  font-size: 38px;
+
+  margin: 10px 0;
+
+  color: #f2f5ff;
+}
+
+.admin-title p {
+  color: #8794aa;
+
+  font-size: 18px;
+
+  line-height: 1.6;
+}
+
+
+/* =====================================================
+   STATS
+   ===================================================== */
+
+.stats-grid {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 16px;
+
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  background: #090f1c;
+
+  border: 1px solid #26314a;
+
+  border-radius: 11px;
+
+  padding: 25px;
+
+  transition: 0.2s ease;
+}
+
+.stat-card:hover {
+  border-color: #5865f2;
+
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 10px 30px rgba(88, 101, 242, 0.08);
+}
+
+.stat-card span {
+  color: #8b97ad;
+
+  font-size: 15px;
+}
+
+.stat-card strong {
+  display: block;
+
+  font-size: 34px;
+
+  margin: 10px 0;
+
+  color: #f1f5ff;
+}
+
+.stat-card small {
+  color: #27d4ff;
+
+  font-size: 14px;
+}
+
+.stat-card.danger strong {
+  color: #ff596d;
+}
+
+
+/* =====================================================
+   COMPETITION
+   ===================================================== */
+
+.competition-panel {
+  background: #090f1c;
+
+  border: 1px solid #293550;
+
+  border-radius: 12px;
+
+  padding: 30px;
+
+  margin-bottom: 50px;
+
+  box-shadow:
+    0 10px 40px rgba(0, 0, 0, 0.25);
+}
+
+.competition-panel h2 {
+  margin-top: 8px;
+
+  font-size: 25px;
+
+  color: #f1f4ff;
+}
+
+
+/* =====================================================
+   TIMER
+   ===================================================== */
+
+.timer-area {
+  text-align: center;
+
+  padding: 32px 0;
+}
+
+.timer-area span {
+  display: block;
+
+  color: #75839a;
+
+  font-size: 14px;
+
+  letter-spacing: 1px;
+}
+
+.timer-area strong {
+  display: block;
+
+  color: #27d4ff;
+
+  font-size: 60px;
+
+  margin: 12px;
+
+  letter-spacing: 5px;
+
+  font-family: monospace;
+
+  text-shadow:
+    0 0 25px rgba(39, 212, 255, 0.18);
+}
+
+.timer-area small {
+  color: #75839a;
+
+  font-size: 13px;
+}
+
+
+/* =====================================================
+   COMPETITION BUTTONS
+   ===================================================== */
+
+.competition-buttons {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 13px;
+}
+
+.competition-buttons button {
+  min-height: 70px;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  font-weight: 700;
+
+  font-size: 14px;
+
+  transition: 0.2s ease;
+}
+
+
+/* =====================================================
+   MORNING
+   ===================================================== */
+
+.morning-button {
+  background: #11102a;
+
+  border: 1px solid #7651d8;
+
+  color: #a98cff;
+}
+
+.morning-button:hover {
+  background: #7625bd;
+
+  border-color: #9b55df;
+
+  color: #ffffff;
+
+  box-shadow:
+    0 8px 25px rgba(118, 37, 189, 0.25);
+}
+
+
+/* =====================================================
+   EVENING
+   ===================================================== */
+
+.evening-button {
+  background: #091a29;
+
+  border: 1px solid #25c6ee;
+
+  color: #4fdcff;
+}
+
+.evening-button:hover {
+  background: #159bc2;
+
+  border-color: #43d9ff;
+
+  color: #ffffff;
+
+  box-shadow:
+    0 8px 25px rgba(37, 198, 238, 0.2);
+}
+
+
+/* =====================================================
+   STOP
+   ===================================================== */
+
+.stop-button {
+  background: #251014;
+
+  border: 1px solid #ff5366;
+
+  color: #ff6577;
+}
+
+.stop-button:hover {
+  background: #ff5366;
+
+  color: #190609;
+
+  box-shadow:
+    0 8px 25px rgba(255, 83, 102, 0.2);
+}
+
+.competition-buttons small {
+  display: block;
+
+  margin-top: 6px;
+
+  font-size: 10px;
+
+  opacity: 0.8;
+}
+
+
+/* =====================================================
+   MODULE SECTION
+   ===================================================== */
+
+.module-section {
+  margin-top: 45px;
+}
+
+.module-heading {
+  margin-bottom: 22px;
+}
+
+.module-heading h2 {
+  font-size: 27px;
+
+  margin: 8px 0;
+
+  color: #f0f4ff;
+}
+
+.module-heading p {
+  color: #8794aa;
+
+  font-size: 15px;
+
+  line-height: 1.6;
+}
+
+
+/* =====================================================
+   MODULE GRID
+   ===================================================== */
+
+.module-grid {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 16px;
+}
+
+
+/* =====================================================
+   ADMIN MODULE
+   ===================================================== */
+
+.admin-module {
+  background: #090f1c;
+
+  border: 1px solid #26314a;
+
+  border-radius: 11px;
+
+  padding: 25px;
+
+  min-height: 265px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.admin-module:hover {
+  border-color: #5865f2;
+
+  transform: translateY(-5px);
+
+  box-shadow:
+    0 12px 35px rgba(88, 101, 242, 0.12);
+}
+
+
+/* =====================================================
+   MODULE ICON
+   ===================================================== */
+.open-module-btn {
+    width: 100% !important;
+    min-height: 60px !important;
+    padding: 18px 25px !important;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    border-radius: 10px !important;
+    cursor: pointer;
+}
+.module-icon {
+  width: 52px;
+  height: 52px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  background: #11152b;
+
+  border: 1px solid #30395a;
+
+  border-radius: 10px;
+
+  font-size: 28px;
+
+  color: #8d97ff;
+}
+
+.admin-module h3 {
+  font-size: 17px;
+
+  margin: 18px 0 9px;
+
+  color: #f0f4ff;
+}
+
+.admin-module p {
+  color: #8996ac;
+
+  font-size: 15px;
+
+  line-height: 1.7;
+
+  margin: 0 0 20px;
+
+  flex: 1;
+}
+
+.admin-module button {
+  padding: 11px 14px;
+
+  background: transparent;
+
+  border: 1px solid #5865f2;
+
+  color: #8d97ff;
+
+  border-radius: 6px;
+
+  cursor: pointer;
+
+  font-size: 17px;
+
+  font-weight: 700;
+
+  transition: 0.2s ease;
+}
+
+.admin-module button:hover {
+  background: #5865f2;
+
+  color: #ffffff;
+
+  box-shadow:
+    0 6px 18px rgba(88, 101, 242, 0.2);
+}
+
+
+/* =====================================================
+   SPECIAL MODULES
+   AI PROCTORING
+   LIVE INTELLIGENCE
+   AI CERTIFICATE
+
+   PURPLE / BLUE THEME
+   ===================================================== */
+
+.admin-module.special-module {
+  background: #090f1c !important;
+
+  border: 1px solid #38305c !important;
+
+  color: #e8edf7 !important;
+}
+
+.admin-module.special-module:hover {
+  background: #090f1c !important;
+
+  border-color: #7651d8 !important;
+
+  transform: translateY(-5px);
+
+  box-shadow:
+    0 12px 35px rgba(118, 81, 216, 0.18) !important;
+}
+
+
+/* SPECIAL MODULE ICON */
+
+.admin-module.special-module .module-icon {
+  background: #11102a !important;
+
+  border: 1px solid #493b75 !important;
+
+  color: #a98cff !important;
+}
+
+
+/* SPECIAL MODULE TITLE */
+
+.admin-module.special-module h3 {
+  color: #f0f4ff !important;
+}
+
+
+/* SPECIAL MODULE DESCRIPTION */
+
+.admin-module.special-module p {
+  color: #8996ac !important;
+}
+
+
+/* SPECIAL MODULE BUTTON */
+
+.admin-module.special-module button {
+  background: transparent !important;
+
+  border: 1px solid #7651d8 !important;
+
+  color: #a98cff !important;
+}
+
+.admin-module.special-module button:hover {
+  background: #7625bd !important;
+
+  border-color: #9b55df !important;
+
+  color: #ffffff !important;
+
+  box-shadow:
+    0 6px 18px rgba(118, 37, 189, 0.20) !important;
+}
+
+
+/* =====================================================
+   MANAGEMENT
+   ===================================================== */
+
+.management-grid {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 16px;
+}
+
+.management-card {
+  background: #090f1c;
+
+  border: 1px solid #26314a;
+
+  border-radius: 10px;
+
+  padding: 19px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 13px;
+
+  transition: 0.2s ease;
+}
+
+.management-card:hover {
+  border-color: #5865f2;
+
+  transform: translateY(-3px);
+}
+
+.management-icon {
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  background: #11152b;
+
+  border: 1px solid #293454;
+
+  border-radius: 8px;
+
+  font-size: 25px;
+}
+
+.management-card > div:last-child {
+  flex: 1;
+}
+
+.management-card span {
+  display: block;
+
+  color: #27d4ff;
+
+  font-size: 13px;
+}
+
+.management-card strong {
+  display: block;
+
+  font-size: 23px;
+
+  margin: 4px 0;
+
+  color: #f0f4ff;
+}
+
+.management-card small {
+  color: #78869d;
+
+  font-size: 14px;
+}
+
+
+/* =====================================================
+   ROUNDS
+   ===================================================== */
+
+.round-info {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 16px;
+
+  margin-top: 40px;
+}
+
+.round-card {
+  padding: 25px;
+
+  background: #090f1c;
+
+  border: 1px solid #26314a;
+
+  border-radius: 10px;
+
+  transition: 0.2s ease;
+}
+
+.round-card:hover {
+  border-color: #5865f2;
+}
+
+.round-card span {
+  color: #78869d;
+
+  font-size: 15px;
+
+  letter-spacing: 1px;
+}
+
+.round-card h3 {
+  font-size: 21px;
+
+  margin: 12px 0;
+
+  color: #f1f4ff;
+}
+
+.round-card p {
+  color: #8996ac;
+
+  font-size: 13px;
+
+  line-height: 1.6;
+}
+
+.round-details {
+  display: flex;
+
+  gap: 22px;
+
+  color: #27d4ff;
+
+  font-size: 12px;
+}
+
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+
+.admin-footer {
+  padding: 22px 5%;
+
+  border-top: 1px solid #20293a;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  color: #68758c;
+
+  font-size: 14px;
+
+  background: #080d16;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+@media (max-width: 1100px) {
+
+  .module-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stats-grid,
+  .management-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+@media (max-width: 700px) {
+
+  .admin-header {
+    padding: 0 15px;
+  }
+
+  .admin-content {
+    width: 92%;
+
+    padding: 30px 0;
+  }
+
+  .admin-title h1 {
+    font-size: 30px;
+  }
+
+  .stats-grid,
+  .module-grid,
+  .management-grid,
+  .round-info,
+  .competition-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .timer-area strong {
+    font-size: 38px;
+  }
+
+  .admin-brand h2 {
+    font-size: 15px;
+  }
+
+  .competition-panel {
+    padding: 20px;
+  }
+}
