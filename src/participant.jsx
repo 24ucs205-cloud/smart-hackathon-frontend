@@ -10,9 +10,15 @@ import "./participant.css";
 // =================================================
 
 const commonQuestions = {
-  0: "Find the Largest Number: Write a program to find the largest element in an array without sorting the array.",
-  1: "Factorial of a Number: Write a program to find the factorial of a given number.",
-  2: "Reverse a Number: Write a program to reverse the digits of a given number.",
+  0: "Given an array of integers, determine the total number of odd and even elements and display their respective counts.
+
+Clue: Every number has a hidden property based on its divisibility.",
+  1: "Given two integers, exchange their values without using a third variable or any arithmetic operators.
+
+Clue: Think beyond conventional mathematical operations and explore the properties of binary values.",
+  2: "Given a positive integer, determine whether its square ends with the same digits as the original number.
+
+Clue: Sometimes, a number retains its identity even after being transformed into a larger value.",
 };
 
 const morningQuestions = {
@@ -98,20 +104,20 @@ public class Main {
 const eveningQuestions = {
   easy: {
     title: "Square Design",
-    text: "Recreate the given square design using HTML, CSS and JavaScript.",
-    image: "/easy.png",
+    text: "Recreate the given hexagon design using HTML, CSS and JavaScript.",
+    image: "/easy1.png",
   },
 
   medium: {
     title: "Duck Design",
-    text: "Recreate the given duck design using HTML, CSS and JavaScript.",
-    image: "/medium.png",
+    text: "Recreate the given phone design using HTML, CSS and JavaScript.",
+    image: "/medium1.png",
   },
 
   hard: {
     title: "House Design",
     text: "Recreate the given house design using HTML, CSS and JavaScript.",
-    image: "/hard.png",
+    image: "/hard1.png",
   },
 };
 
@@ -273,7 +279,7 @@ function Participant({ logout }) {
   // SEND PROCTORING ALERT TO BACKEND
   // =================================================
 
-  const sendProctoringAlert = async (eventType, message) => {
+  const sendProctoringAlert = useCallback(async (eventType, message) => {
     try {
       if (!competitionActive || competitionEnded) {
         return;
@@ -326,7 +332,7 @@ function Participant({ logout }) {
     } catch (error) {
       console.error("Proctoring alert error:", error);
     }
-  };
+  }, [competitionActive, competitionEnded, teamName, round, language]);
 
   // =================================================
   // TAB SWITCH + COPY + PASTE DETECTION
@@ -389,7 +395,7 @@ function Participant({ logout }) {
       document.removeEventListener("copy", handleCopy);
       document.removeEventListener("paste", handlePaste);
     };
-  }, [competitionActive, competitionEnded, teamName, round, language]);
+  }, [competitionActive, competitionEnded, sendProctoringAlert]);
 
   // =================================================
   // COMPETITION STATE (backend is the single source of truth)
@@ -463,8 +469,14 @@ function Participant({ logout }) {
 
   // WebSocket: instant updates when the admin starts / stops a round
   useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (!token) return;
+
     const client = new Client({
       webSocketFactory: () => new SockJS(API + "/ws"),
+      connectHeaders: {
+        Authorization: `Bearer ${token}`,
+      },
       reconnectDelay: 5000,
 
       onConnect: () => {
@@ -1076,11 +1088,14 @@ function Participant({ logout }) {
 
               <section className="rules-box">
                 <div className="section-label">
-                  MORNING ROUND RULES
+                   ROUND I RULES
                 </div>
 
                 <span>• Choose only one language.</span>
                 <span>• Solve Level 0, Level 1 and Level 2.</span>
+                <span>•Tab switching and suspicious activities will be monitored.</span>
+               <span>•Solve and submit problems within the time limit.</span> 
+              <span>•Late submissions will not be accepted.</span> 
                 <span>• Submit before the timer ends.</span>
                 <span>• All activity is monitored.</span>
               </section>
@@ -1141,13 +1156,16 @@ function Participant({ logout }) {
 
               <section className="rules-box">
                 <div className="section-label">
-                  EVENING ROUND RULES
+                 ROUND II RULES
                 </div>
 
-                <span>• Use HTML, CSS and JavaScript.</span>
+                <span>• Use HTML and CSS.</span>
                 <span>• Recreate the given image.</span>
-                <span>• Maintain the design as closely as possible.</span>
+                <span>• Do not refresh or close the coding platform during the competition.</span>
+                <span>• Complete the given web development task within the time limit.</span>
+                <span>•Tab switching and suspicious activities will be monitored.</span>
                 <span>• Submit before the timer ends.</span>
+
               </section>
             </>
           )}
